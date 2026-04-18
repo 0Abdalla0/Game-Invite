@@ -19,7 +19,7 @@ export default function RSVP() {
         "template_xn5eenh",
         {
           user_name: form.name,
-          user_email: "abdallaelsayed318@gmail.com",
+          user_email: form.email,
           to_email: form.email,
           event_title: "🎮 Mission Birthday",
           event_date: "June 1, 2026 - 8:00 PM",
