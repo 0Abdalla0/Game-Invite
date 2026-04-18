@@ -9,12 +9,14 @@ import Details from "../components/Details";
 import Gallery from "../components/Gallery";
 import Map from "../components/Map";
 import RSVP from "../components/RSVP";
+import AccessGame from "../components/AccessGame";
 
 export default function Home() {
   const [started, setStarted] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
   const [progress, setProgress] = useState(0);
 
-  // 🎮 Scroll → XP Progress System
+  // 🎮 Scroll → XP Progress
   useEffect(() => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
@@ -32,49 +34,53 @@ export default function Home() {
 
   return (
     <div className="bg-background text-white font-game">
-      {/* 🎬 Intro Screen */}
+      {/* 🎬 STEP 1: Cinematic Intro */}
       {!started && <CinematicIntro onStart={() => setStarted(true)} />}
 
-      {/* 🌌 3D Background */}
-      <ThreeScene />
+      {/* 🎮 STEP 2: Game AFTER intro */}
+      {started && !unlocked && (
+        <AccessGame onUnlock={() => setUnlocked(true)} />
+      )}
 
-      {/* 🎮 Game UI */}
-      <GameUI progress={progress} />
+      {/* 🚀 STEP 3: Main Experience */}
+      {unlocked && (
+        <>
+          {/* 🌌 3D Background */}
+          <ThreeScene />
 
-      {/* 🎯 Main Content */}
-      <main className="relative z-10">
-        {/* 🎮 Level 1 */}
-        <section className="min-h-screen flex items-center justify-center">
-          <Hero />
-        </section>
+          {/* 🎮 Game UI */}
+          <GameUI progress={progress} />
 
-        {/* 🎮 Level 2 */}
-        <section className="min-h-screen flex items-center justify-center">
-          <Countdown />
-        </section>
+          {/* 🎯 Main Content */}
+          <main className="relative z-10">
+            <section className="min-h-screen flex items-center justify-center">
+              <Hero />
+            </section>
 
-        {/* 🎮 Level 3 */}
-        <section className="min-h-screen flex items-center justify-center">
-          <Details />
-        </section>
+            <section className="min-h-screen flex items-center justify-center">
+              <Countdown />
+            </section>
 
-        {/* 🎮 Level 4 */}
-        <section className="min-h-screen flex items-center justify-center">
-          <Gallery />
-        </section>
+            <section className="min-h-screen flex items-center justify-center">
+              <Details />
+            </section>
 
-        {/* 🎮 Level 5 */}
-        <section className="min-h-screen flex items-center justify-center px-4">
-          <div className="w-full max-w-4xl">
-            <Map />
-          </div>
-        </section>
+            <section className="min-h-screen flex items-center justify-center">
+              <Gallery />
+            </section>
 
-        {/* 🎮 Final Boss (RSVP 😄) */}
-        <section className="min-h-screen flex items-center justify-center">
-          <RSVP />
-        </section>
-      </main>
+            <section className="min-h-screen flex items-center justify-center px-4">
+              <div className="w-full max-w-4xl">
+                <Map />
+              </div>
+            </section>
+
+            <section className="min-h-screen flex items-center justify-center">
+              <RSVP />
+            </section>
+          </main>
+        </>
+      )}
     </div>
   );
 }
